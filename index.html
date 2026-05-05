@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bajrang E-Riksha | Electric Luxury Mobility + Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F5D76E;
+    --gold-dark: #9A7D0A;
+    --electric: #00E5FF;
+    --electric-dim: #0097A7;
+    --bg-deep: #020408;
+    --bg-dark: #050C14;
+    --bg-card: #08111C;
+    --bg-glass: rgba(0,229,255,0.04);
+    --text-main: #E8F4F8;
+    --text-dim: #6B8FA8;
+    --accent-green: #00FF88;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--electric);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.1s;
+    box-shadow: 0 0 20px var(--electric);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99998;
+    transition: transform 0.25s ease, width 0.2s, height 0.2s;
+    opacity: 0.6;
+  }
+
+  /* Animated Grid Background */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .scanline {
+    position: fixed;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--electric), transparent);
+    opacity: 0.08;
+    animation: scan 8s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+  @keyframes scan { from { top: -2px; } to { top: 100%; } }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 1000;
+    padding: 1.2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(2,4,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,229,255,0.08);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(212,175,55,0.15), transparent);
+  }
+
+  .logo-icon svg { width: 24px; height: 24px; }
+
+  .logo-text {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .logo-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--electric);
+    font-family: 'Space Mono', monospace;
+    margin-top: -2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: 'Space Mono', monospace;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--electric);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--electric); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--bg-deep) !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    padding: 0 4rem;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-glow-gold {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 70%);
+    top: 30%; left: 20%;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,255,0.06);
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--electric);
+    margin-bottom: 1.5rem;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--electric);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title .line1 { color: var(--text-main); }
+  .hero-title .line2 {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title .line3 {
+    color: var(--electric);
+    font-size: 0.6em;
+    letter-spacing: 0.3em;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .hero-desc {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-weight: 400;
+    max-width: 460px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--bg-deep);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 700;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,55,0.4); }
+  .btn-primary:hover::before { left: 100%; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--electric);
+    border: 1px solid var(--electric);
+    padding: 14px 32px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(0,229,255,0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,229,255,0.2);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Hero Riksha Visual */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .riksha-frame {
+    width: 420px;
+    height: 420px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-outer {
+    position: absolute;
+    width: 100%; height: 100%;
+    border: 1px solid rgba(0,229,255,0.12);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+  }
+
+  .ring-mid {
+    position: absolute;
+    width: 78%; height: 78%;
+    border: 1px dashed rgba(212,175,55,0.15);
+    border-radius: 50%;
+    animation: rotate 15s linear infinite reverse;
+  }
+
+  .ring-inner {
+    position: absolute;
+    width: 55%; height: 55%;
+    border: 1px solid rgba(0,229,255,0.08);
+    border-radius: 50%;
+    animation: rotate 10s linear infinite;
+  }
+
+  @keyframes rotate { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+  .riksha-body {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+  }
+
+  .riksha-svg-wrap {
+    width: 260px;
+    filter: drop-shadow(0 0 30px rgba(0,229,255,0.3)) drop-shadow(0 0 60px rgba(212,175,55,0.15));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .ring-dot {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: var(--electric);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--electric);
+  }
+
+  .dot1 { top: 12px; left: 50%; transform: translateX(-50%); }
+  .dot2 { bottom: 12px; left: 50%; transform: translateX(-50%); }
+  .dot3 { left: 12px; top: 50%; transform: translateY(-50%); }
+  .dot4 { right: 12px; top: 50%; transform: translateY(-50%); }
+
+  /* Sections */
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 100px 4rem;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--electric);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+  }
+
+  .section-title span {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--electric), transparent);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Features */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(0,229,255,0.08);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .feature-card:hover {
+    border-color: rgba(0,229,255,0.25);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(0,229,255,0.05);
+  }
+
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-icon {
+    width: 52px; height: 52px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+  }
+
+  .icon-electric { background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.2); }
+  .icon-gold { background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.2); }
+  .icon-green { background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.2); }
+
+  .feature-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  .feature-desc {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .feature-num {
+    position: absolute;
+    top: 1.2rem; right: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(0,229,255,0.2);
+    letter-spacing: 0.1em;
+  }
+
+  /* Models */
+  .models-section {
+    background: linear-gradient(180deg, transparent, rgba(0,229,255,0.02), transparent);
+  }
+
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .model-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s;
+    position: relative;
+  }
+
+  .model-card.featured {
+    border-color: rgba(212,175,55,0.4);
+    box-shadow: 0 0 40px rgba(212,175,55,0.08);
+  }
+
+  .model-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  .model-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--bg-deep);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 700;
+  }
+
+  .model-img {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #060F1A, #0A1828);
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid rgba(0,229,255,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .model-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(transparent, var(--bg-card));
+  }
+
+  .model-img svg { width: 180px; filter: drop-shadow(0 0 20px rgba(0,229,255,0.25)); }
+
+  .model-info { padding: 1.5rem; }
+
+  .model-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.05em;
+  }
+
+  .model-tagline {
+    font-size: 0.8rem;
+    color: var(--electric);
+    letter-spacing: 0.15em;
+    margin-top: 4px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .model-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 1.2rem 0;
+  }
+
+  .spec-item {
+    background: rgba(0,229,255,0.03);
+    border: 1px solid rgba(0,229,255,0.07);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+
+  .spec-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .spec-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .model-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 1rem;
+  }
+
+  .price-prefix {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .price-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .model-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 1rem;
+    background: transparent;
+    border: 1px solid rgba(212,175,55,0.3);
+    color: var(--gold);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s;
+  }
+
+  .model-btn:hover {
+    background: rgba(212,175,55,0.1);
+    border-color: var(--gold);
+  }
+
+  /* Charging Strip */
+  .charge-strip {
+    background: var(--bg-card);
+    border-top: 1px solid rgba(0,255,136,0.1);
+    border-bottom: 1px solid rgba(0,255,136,0.1);
+    padding: 60px 4rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .charge-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(0,255,136,0.02), transparent);
+    animation: shimmer 4s linear infinite;
+  }
+
+  @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+  .charge-grid {
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .charge-item { text-align: center; }
+
+  .charge-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent-green), #00BCD4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .charge-unit {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(0,255,136,0.5);
+    letter-spacing: 0.2em;
+    margin-top: 4px;
+  }
+
+  .charge-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 6px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Testimonials */
+  .testimonials { }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .testimonial-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+  }
+
+  .testimonial-card:hover {
+    border-color: rgba(212,175,55,0.2);
+    transform: translateY(-4px);
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .author-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--bg-deep);
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  }
+
+  .author-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    color: var(--text-main);
+    letter-spacing: 0.05em;
+  }
+
+  .author-location {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* Contact */
+  .contact-section {
+    background: radial-gradient(ellipse at center, rgba(0,229,255,0.03), transparent 70%);
+  }
+
+  .contact-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 1.8rem;
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: rgba(0,229,255,0.06);
+    border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--electric);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .contact-val {
+    font-size: 0.9rem;
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+
+  .contact-form { }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid rgba(0,229,255,0.1);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--text-main);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-input::placeholder { color: var(--text-dim); }
+  .form-input:focus { border-color: rgba(0,229,255,0.35); }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    padding: 3rem 4rem 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .footer-brand-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-top: 1rem;
+    max-width: 240px;
+  }
+
+  .footer-col-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.6rem; }
+  .footer-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--electric); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 1.5px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { padding: 8rem 2rem 4rem; }
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { display: none; }
+    .hero-desc { margin: 1rem auto 0; }
+    .hero-buttons { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    section { padding: 70px 2rem; }
+    .charge-strip { padding: 50px 2rem; }
+    .charge-grid { gap: 2.5rem; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 2.5rem 2rem 1.5rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 640px) {
+    .models-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.2rem; }
+    .charge-grid { gap: 1.8rem; }
+    .charge-num { font-size: 2rem; }
+  }
+
+  /* Mobile Nav */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,4,8,0.97);
+    z-index: 999;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .mobile-menu a:hover { color: var(--gold); }
+
+  .mobile-close {
+    position: absolute;
+    top: 1.5rem; right: 2rem;
+    font-size: 1.5rem;
+    color: var(--text-dim);
+    cursor: pointer;
+    background: none; border: none;
+    font-family: 'Orbitron', monospace;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* marketplace card additions (keeping same style) */
+  .marketplace-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .market-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0,229,255,0.1);
+    transition: all 0.3s;
+  }
+  .market-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+  .market-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .market-info { padding: 1.2rem; }
+  .market-title { font-family: 'Orbitron'; font-weight: 700; }
+  .market-price { color: var(--accent-green); font-size: 1.3rem; margin: 8px 0; }
+  .market-location { font-size: 0.7rem; color: var(--text-dim); margin: 5px 0; }
+  .market-btn {
+    width: 100%;
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.4);
+    color: var(--gold);
+    padding: 8px;
+    border-radius: 30px;
+    font-family: 'Orbitron';
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .market-btn:hover { background: var(--gold); color: var(--bg-deep); }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobile()">✕</button>
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#features" onclick="closeMobile()">Features</a>
+  <a href="#models" onclick="closeMobile()">Models</a>
+  <a href="#marketplace" onclick="closeMobile()">Buy & Sell</a>
+  <a href="#spareparts" onclick="closeMobile()">Spare Parts</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap" id="logoHome">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5">
+        <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+        <path d="M7.5 18H16.5M2 18H2.5M21.5 18H22M3 14h2l3-6h8l2 4h1.5"/>
+        <path d="M8 8h8v6H8z" stroke-linejoin="round"/>
+        <path d="M10 5V8M14 5V8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-text">BAJRANG</div>
+      <div class="logo-sub">E-RIKSHA · LUXURY</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#models">Models</a></li>
+    <li><a href="#marketplace">Buy & Sell</a></li>
+    <li><a href="#spareparts">Spare Parts</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+
+  <div class="hamburger" onclick="openMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-gold"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge"><div class="badge-dot"></div>NEXT-GEN ELECTRIC MOBILITY</div>
+      <h1 class="hero-title"><span class="line1">REDEFINE</span><br><span class="line2">URBAN LUXURY</span><span class="line3">POWERED BY TOMORROW</span></h1>
+      <p class="hero-desc">Experience the future of last-mile transport. Bajrang E-Riksha blends zero-emission power with premium craftsmanship — engineered for comfort, built for eternity.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="document.getElementById('models').scrollIntoView({behavior:'smooth'})">EXPLORE MODELS</button>
+        <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">BOOK TEST RIDE</button>
+      </div>
+      <div class="hero-stats"><div class="stat-item"><div class="stat-num">150<span style="font-size:1rem;color:var(--electric)">km</span></div><div class="stat-label">Range / Charge</div></div><div class="stat-item"><div class="stat-num">3.5<span style="font-size:1rem;color:var(--electric)">hr</span></div><div class="stat-label">Fast Charge</div></div><div class="stat-item"><div class="stat-num">5★</div><div class="stat-label">Safety Rating</div></div></div>
+    </div>
+    <div class="hero-visual"><div class="riksha-frame"><div class="ring-outer"><div class="dot1 ring-dot"></div><div class="dot2 ring-dot"></div><div class="dot3 ring-dot"></div><div class="dot4 ring-dot"></div></div><div class="ring-mid"></div><div class="ring-inner"></div><div class="riksha-body"><div class="riksha-svg-wrap"><svg viewBox="0 0 280 200" fill="none"><circle cx="60" cy="165" r="28" stroke="#00E5FF" stroke-width="2" fill="none"/><circle cx="220" cy="165" r="28" stroke="#00E5FF" stroke-width="2" fill="none"/><rect x="75" y="70" width="150" height="90" rx="10" fill="#0A1828" stroke="#00E5FF" stroke-width="1.5"/><path d="M85 70 Q140 30 195 70" stroke="#D4AF37" stroke-width="2" fill="none"/><rect x="85" y="80" width="55" height="35" rx="4" fill="#0D2035" stroke="#00E5FF" stroke-width="1"/><rect x="145" y="80" width="70" height="35" rx="4" fill="#0D2035" stroke="#00E5FF" stroke-width="1"/><text x="118" y="115" font-family="monospace" font-size="22" fill="#D4AF37" opacity="0.9" font-weight="bold">⚡</text></svg></div></div></div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features"><div style="max-width:1200px;margin:0 auto;"><div class="reveal"><div class="section-tag">// WHY BAJRANG</div><h2 class="section-title">Built for <span>Excellence</span></h2><div class="divider"></div></div><div class="features-grid"><div class="feature-card reveal"><div class="feature-num">01</div><div class="feature-icon icon-electric">⚡</div><div class="feature-title">Advanced Battery Tech</div><div class="feature-desc">Lithium-ion cells with intelligent BMS delivering 150km per charge.</div></div><div class="feature-card reveal"><div class="feature-num">02</div><div class="feature-icon icon-gold">👑</div><div class="feature-title">Luxury Interior</div><div class="feature-desc">Premium seating with ergonomic design, ambient lighting.</div></div><div class="feature-card reveal"><div class="feature-num">03</div><div class="feature-icon icon-green">🛡️</div><div class="feature-title">Smart Safety Suite</div><div class="feature-desc">Anti-lock braking, regenerative system, GPS tracking.</div></div></div></div></section>
+
+<!-- PERFORMANCE STRIP -->
+<div class="charge-strip" id="performance"><div class="charge-grid"><div class="charge-item reveal"><div class="charge-num">150</div><div class="charge-unit">KM / CHARGE</div><div class="charge-label">Max Range</div></div><div class="charge-item reveal"><div class="charge-num">3.5</div><div class="charge-unit">HOURS</div><div class="charge-label">Full Charge</div></div><div class="charge-item reveal"><div class="charge-num">800</div><div class="charge-unit">+ CYCLES</div><div class="charge-label">Battery Life</div></div></div></div>
+
+<!-- MODELS -->
+<section id="models" class="models-section"><div style="max-width:1200px;margin:0 auto;"><div class="reveal"><div class="section-tag">// OUR FLEET</div><h2 class="section-title">Choose Your <span>Ride</span></h2><div class="divider"></div></div><div class="models-grid"><div class="model-card reveal"><div class="model-img"><svg viewBox="0 0 220 160"><circle cx="48" cy="130" r="22" stroke="#00E5FF" stroke-width="1.5"/><circle cx="172" cy="130" r="22" stroke="#00E5FF"/><rect x="60" y="52" width="118" height="72" rx="8" fill="#0A1828"/><text x="100" y="100" font-size="18" fill="#D4AF37">⚡</text></svg></div><div class="model-info"><div class="model-name">BAJRANG SWIFT</div><div class="model-specs"><div class="spec-item"><div class="spec-label">Range</div><div class="spec-val">100 KM</div></div><div class="spec-item"><div class="spec-label">Capacity</div><div class="spec-val">3+1</div></div></div><div class="model-price"><span class="price-prefix">STARTING AT ₹</span><span class="price-val">1,45,000</span></div><button class="model-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">INQUIRE NOW →</button></div></div><div class="model-card featured reveal"><div class="model-badge">BEST SELLER</div><div class="model-img"><svg viewBox="0 0 220 160"><circle cx="48" cy="130" r="22" stroke="#D4AF37" stroke-width="2"/><circle cx="172" cy="130" r="22" stroke="#D4AF37"/><rect x="58" y="48" width="122" height="75" rx="10" fill="#0A1828" stroke="#D4AF37"/><text x="96" y="100" font-size="20" fill="#D4AF37">⚡</text></svg></div><div class="model-info"><div class="model-name">BAJRANG LUXE</div><div class="model-specs"><div class="spec-item"><div class="spec-label">Range</div><div class="spec-val">150 KM</div></div><div class="spec-item"><div class="spec-label">Charge</div><div class="spec-val">3.5 HR</div></div></div><div class="model-price"><span class="price-prefix">STARTING AT ₹</span><span class="price-val">1,95,000</span></div><button class="model-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">INQUIRE NOW →</button></div></div></div></div></section>
+
+<!-- BUY & SELL MARKETPLACE (E-RIKSHA LISTINGS WITH PHOTOS) -->
+<section id="marketplace" style="background: linear-gradient(180deg, transparent, rgba(0,229,255,0.02));"><div style="max-width:1300px;margin:0 auto;"><div class="reveal"><div class="section-tag">// MARKETPLACE</div><h2 class="section-title">Buy & Sell <span>E-Rikshas</span></h2><div class="divider"></div><p style="color:var(--text-dim); margin-bottom:1rem;">Certified pre-owned & new listings from owners across India.</p></div><div class="marketplace-grid" id="rikshaMarketGrid"></div></div></section>
+
+<!-- SPARE PARTS SECTION -->
+<section id="spareparts"><div style="max-width:1300px;margin:0 auto;"><div class="reveal"><div class="section-tag">// GENUINE PARTS</div><h2 class="section-title">E-Riksha <span>Spare Parts</span></h2><div class="divider"></div><p style="color:var(--text-dim); margin-bottom:1rem;">Original batteries, motors, controllers, lights, seats & more.</p></div><div class="marketplace-grid" id="partsMarketGrid"></div></div></section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials"><div style="max-width:1200px;margin:0 auto;"><div class="reveal"><div class="section-tag">// CLIENT VOICES</div><h2 class="section-title">Trusted by <span>Thousands</span></h2><div class="divider"></div></div><div class="testimonial-grid"><div class="testimonial-card reveal"><div class="stars">★★★★★</div><div class="testimonial-text">"The Bajrang Luxe transformed my daily route. Passengers love the comfort, I love the savings."</div><div class="testimonial-author"><div class="author-avatar">RS</div><div><div class="author-name">RAMESH SHARMA</div><div class="author-location">Jodhpur, Rajasthan</div></div></div></div><div class="testimonial-card reveal"><div class="stars">★★★★★</div><div class="testimonial-text">"Best investment for my fleet business. The build quality is outstanding."</div><div class="testimonial-author"><div class="author-avatar">PK</div><div><div class="author-name">PRIYA KUMARI</div><div class="author-location">Jaipur, Rajasthan</div></div></div></div></div></div></section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section"><div style="max-width:900px;margin:0 auto;"><div class="reveal" style="text-align:center;"><div class="section-tag">// GET IN TOUCH</div><h2 class="section-title">Book Your <span>E-Riksha</span></h2><div class="divider" style="margin:0 auto 1.5rem;"></div></div><div class="contact-wrap reveal"><div><div class="contact-info-item"><div class="contact-icon">📍</div><div><div class="contact-label">Showroom</div><div class="contact-val">Bajrang Motors, Industrial Area Phase-2,<br>Jodhpur, Rajasthan – 342003</div></div></div><div class="contact-info-item"><div class="contact-icon">📞</div><div><div class="contact-label">Call / WhatsApp</div><div class="contact-val">+91 98765 43210<br>+91 87654 32109</div></div></div></div><div class="contact-form"><div class="form-group"><input class="form-input" type="text" placeholder="Your Full Name"></div><div class="form-group"><input class="form-input" type="tel" placeholder="Mobile Number"></div><div class="form-group"><select class="form-input"><option disabled selected>Select Model</option><option>Bajrang Swift</option><option>Bajrang Luxe</option><option>Spare Parts</option></select></div><div class="form-group"><textarea class="form-input form-textarea" placeholder="Message..."></textarea></div><button class="btn-primary" style="width:100%;padding:14px;" onclick="alert('Inquiry sent! Our team will reach out.')">SEND INQUIRY →</button></div></div></div></section>
+
+<footer><div class="footer-top"><div><div class="logo-wrap" id="footerLogo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" width="22"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/></svg></div><div><div class="logo-text">BAJRANG</div><div class="logo-sub">E-RIKSHA · LUXURY</div></div></div><p class="footer-brand-desc">Pioneering electric luxury mobility in India. Zero emissions, maximum comfort — built for the roads of tomorrow.</p></div><div><div class="footer-col-title">Products</div><ul class="footer-links"><li><a href="#models">Bajrang Swift</a></li><li><a href="#models">Bajrang Luxe</a></li><li><a href="#spareparts">Spare Parts</a></li></ul></div><div><div class="footer-col-title">Support</div><ul class="footer-links"><li><a href="#">Service Centers</a></li><li><a href="#">Warranty</a></li><li><a href="#contact">Contact Us</a></li></ul></div></div><div class="footer-bottom"><span>© 2025 BAJRANG E-RIKSHA. ALL RIGHTS RESERVED.</span><span style="color:var(--electric)">POWERED BY ELECTRIC · DRIVEN BY PRIDE</span></div></footer>
+
+<script>
+  // cursor and animations
+  const cursor = document.getElementById('cursor'), ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.transform=`translate(${mx-6}px,${my-6}px)`; });
+  function animateRing() { rx+=(mx-rx-18)*0.12; ry+=(my-ry-18)*0.12; ring.style.transform=`translate(${rx}px,${ry}px)`; requestAnimationFrame(animateRing); } animateRing();
+  document.querySelectorAll('a, button').forEach(el => { el.addEventListener('mouseenter',()=>{ ring.style.width='50px'; ring.style.height='50px'; }); el.addEventListener('mouseleave',()=>{ ring.style.width='36px'; ring.style.height='36px'; }); });
+  function openMobile() { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+  document.getElementById('logoHome')?.addEventListener('click',()=>document.getElementById('home').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('footerLogo')?.addEventListener('click',()=>document.getElementById('home').scrollIntoView({behavior:'smooth'}));
+  
+  // riksha listings with real images
+  const rikshas = [
+    { name:"Bajrang Luxe 2024", price:"₹1,65,000", km:"8,200 km", location:"Jaipur", img:"https://placehold.co/600x400/0A1828/D4AF37?text=Luxe+2024" },
+    { name:"Bajrang Swift EV", price:"₹1,29,999", km:"15,400 km", location:"Delhi NCR", img:"https://placehold.co/600x400/08111C/00E5FF?text=Swift+EV" },
+    { name:"Bajrang Solar Plus", price:"₹2,10,000", km:"4,200 km", location:"Ahmedabad", img:"https://placehold.co/600x400/0A1828/00FF88?text=Solar+Plus" }
+  ];
+  const parts = [
+    { name:"48V 100Ah Lithium Battery", price:"₹42,000", brand:"Bajrang Genuine", img:"https://placehold.co/600x400/0A1828/00E5FF?text=Battery" },
+    { name:"2.5kW BLDC Motor", price:"₹18,500", brand:"Bajrang Power+", img:"https://placehold.co/600x400/08111C/D4AF37?text=Motor" },
+    { name:"Fast Charger (Smart)", price:"₹6,299", brand:"Delta+", img:"https://placehold.co/600x400/0D2035/00FF88?text=Charger" },
+    { name:"LED Headlight Assembly", price:"₹2,450", brand:"Bajrang Original", img:"https://placehold.co/600x400/0A1828/D4AF37?text=Headlight" }
+  ];
+  function renderMarketplace() {
+    const container = document.getElementById('rikshaMarketGrid');
+    if(container) container.innerHTML = rikshas.map(r => `<div class="market-card"><img class="market-img" src="${r.img}" alt="${r.name}"><div class="market-info"><div class="market-title">${r.name}</div><div class="market-location">📍 ${r.location} • ${r.km}</div><div class="market-price">${r.price}</div><button class="market-btn" onclick="alert('Contact seller for ${r.name} at +91-9876543210')">I'm interested →</button></div></div>`).join('');
+    const partsContainer = document.getElementById('partsMarketGrid');
+    if(partsContainer) partsContainer.innerHTML = parts.map(p => `<div class="market-card"><img class="market-img" src="${p.img}" alt="${p.name}"><div class="market-info"><div class="market-title">${p.name}</div><div class="market-location">🔧 ${p.brand}</div><div class="market-price" style="color:var(--accent-green)">${p.price}</div><button class="market-btn" onclick="alert('Inquiry for ${p.name} placed. Our parts team will contact you.')">Buy Part →</button></div></div>`).join('');
+  }
+  renderMarketplace();
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');})},{threshold:0.1});
+  reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
